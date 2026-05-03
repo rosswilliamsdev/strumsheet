@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StrumSheet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <div class="wordmark">StrumSheet</div>
+      <div class="header-controls">
+        <input id="sheetTitle" class="sheet-title-input" placeholder="Sheet title (optional)" />
+        <div class="export-group">
+          <select id="exportFmt">
+            <option value="png">PNG</option>
+            <option value="jpeg">JPEG</option>
+            <option value="pdf">PDF</option>
+          </select>
+          <button class="btn btn-primary" id="exportBtn" onclick="exportSheet()">Export</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="metronome-bar">
+      <button class="metro-btn" id="metroBtn" onclick="toggleMetronome()">
+        <span class="metro-icon">▶</span> Start
+      </button>
+      <div class="bpm-group">
+        <input type="range" id="bpmSlider" min="40" max="240" value="80" step="1" oninput="updateBpm(this.value)" />
+        <span class="bpm-label"><span id="bpmVal">80</span> BPM</span>
+      </div>
+      <div class="beat-lights">
+        <div class="beat-light" id="bl0"></div>
+        <div class="beat-light" id="bl1"></div>
+        <div class="beat-light" id="bl2"></div>
+        <div class="beat-light" id="bl3"></div>
+      </div>
+    </div>
+
+    <div class="patterns" id="patterns"></div>
+    <button class="add-pattern-btn" onclick="addPattern()">+ Add pattern</button>
+
+    <div class="legend">
+      <div class="legend-item"><div class="legend-swatch down-swatch"></div> Down ↓</div>
+      <div class="legend-item"><div class="legend-swatch up-swatch"></div> Up ↑</div>
+      <div class="legend-item"><div class="legend-swatch mute-swatch"></div> Mute ×</div>
+      <div class="legend-item"><div class="legend-swatch rest-swatch"></div> Rest</div>
+    </div>
+    <div class="keyboard-help">
+      <strong>Keyboard shortcuts:</strong>
+      <kbd>d</kbd> down · <kbd>u</kbd> up · <kbd>x</kbd> mute · <kbd>r</kbd> rest · <kbd>a</kbd> accent ·
+      <kbd>←</kbd><kbd>→</kbd> navigate cells · <kbd>↑</kbd><kbd>↓</kbd> navigate measures
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
